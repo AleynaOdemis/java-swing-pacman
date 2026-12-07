@@ -1,22 +1,22 @@
 # Pacman
 
-Java Swing ile yazılmış bir Pacman oyunu.
+A Pacman game built with Java Swing.
 
-## Özellikler
+## Features
 
-- Üç harita boyutu: küçük (20×15), orta (30×20), büyük (40×25)
-- Her biri ayrı thread'de hareket eden hayaletler
-- Rastgele güçlendirmeler (power-up)
-- Kaydedilen yüksek skor listesi
-- Müzik ve ses efektleri
+- Three map sizes: small (20×15), medium (30×20), large (40×25)
+- Multithreaded ghosts, each running on its own thread
+- Random power-ups
+- Persistent high score list
+- Music and sound effects
 
-## Gereksinimler
+## Requirements
 
-- JDK 14 veya üzeri
+- JDK 14 or later
 
-## Çalıştırma
+## Running the game
 
-Komutları projenin ana klasöründe çalıştırın. Oyun, `assets/` klasörünü bulunduğunuz klasöre göre arar.
+Run these commands from the project root. The game looks for the `assets/` folder relative to the current directory.
 
 ```
 javac -encoding UTF-8 -d out src/*.java
@@ -26,38 +26,38 @@ javac -encoding UTF-8 -d out src/*.java
 java -cp out GameLauncher
 ```
 
-**IntelliJ IDEA ile:** projeyi açın, `src` klasörünü *Mark Directory as → Sources Root* olarak işaretleyin ve `GameLauncher` sınıfını çalıştırın.
+**With IntelliJ IDEA:** open the project, mark the `src` folder via *Mark Directory as → Sources Root*, and run the `GameLauncher` class.
 
-## Kontroller
+## Controls
 
-| Tuş | İşlev |
+| Key | Action |
 | --- | --- |
-| Ok tuşları | Pacman'i yönlendirir |
-| E | Skor kaydetme penceresini açar |
+| Arrow keys | Move Pacman |
+| E | Open the save score window |
 
-## Kurallar
+## Rules
 
-Oyuna 3 canla başlarsınız. Haritadaki tüm noktaları yerseniz kazanırsınız, canlarınız biterse kaybedersiniz.
+You start with 3 lives. Eat all the dots on the map to win; lose all your lives and the game is over.
 
-- Nokta: 10 puan
-- Yenebilir durumdaki hayalet: 200 puan; art arda yedikçe değeri artar (200, 400, 600…)
+- Dot: 10 points
+- Vulnerable ghost: 200 points, increasing with each one eaten in a row (200, 400, 600…)
 
-## Güçlendirmeler
+## Power-ups
 
-Hayaletler oyun sırasında zaman zaman güçlendirme bırakır.
+Ghosts occasionally drop power-ups during the game.
 
-| Güçlendirme | Etkisi |
+| Power-up | Effect |
 | --- | --- |
-| Hayalet yeme | Hayaletler 10 saniye boyunca yenebilir olur |
-| Hız | Pacman 5 saniye boyunca hızlanır |
-| Can | Bir can ekler |
-| Yavaşlatma | Hayaletler 5 saniye boyunca yavaşlar |
-| Dondurma | Hayaletler 5 saniye boyunca durur |
-| Skor çarpanı | 10 saniye boyunca puanlar ikiye katlanır |
+| Ghost eater | Ghosts become vulnerable for 10 seconds |
+| Speed boost | Pacman moves faster for 5 seconds |
+| Extra life | Adds one life |
+| Slowdown | Ghosts slow down for 5 seconds |
+| Freeze | Ghosts stop for 5 seconds |
+| Score multiplier | Points are doubled for 10 seconds |
 
-## Proje yapısı
+## Project structure
 
 ```
-assets/   haritalar, görseller ve sesler
-src/      Java kaynak kodu
+assets/   maps, images and sounds
+src/      Java source code
 ```
