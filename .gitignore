@@ -1,0 +1,25 @@
+# Derlenmiş dosyalar
+out/
+bin/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Oyunun çalışırken oluşturduğu skor dosyası
+scores.txt
+
+# Java çökme kayıtları
+hs_err_pid*
+replay_pid*
+
+# VS Code
+.vscode/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
